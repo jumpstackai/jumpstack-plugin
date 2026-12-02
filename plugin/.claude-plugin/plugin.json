@@ -1,0 +1,10 @@
+{
+  "name": "jumpstack",
+  "version": "0.2.0",
+  "description": "Take your Jumpstack tickets in Claude Code: the queue in order, the build brief, pushes through Jumpstack, proof steps Jumpstack runs on the preview.",
+  "author": { "name": "Jumpstack", "url": "https://jumpstack.ai" },
+  "homepage": "https://jumpstack.ai",
+  "repository": "https://github.com/jumpstackai/jumpstack-plugin",
+  "license": "UNLICENSED",
+  "keywords": ["jumpstack", "tickets", "build"]
+}

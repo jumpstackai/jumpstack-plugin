@@ -1,0 +1,15 @@
+{
+  "name": "jumpstack",
+  "owner": { "name": "Jumpstack", "url": "https://jumpstack.ai" },
+  "metadata": {
+    "description": "Jumpstack's plugin for Claude Code: take your Jumpstack tickets and build them, with Jumpstack's checks and proof."
+  },
+  "plugins": [
+    {
+      "name": "jumpstack",
+      "source": "./plugin",
+      "description": "Jumpstack GO: your ticket queue, the build brief, pushes through Jumpstack, proof steps.",
+      "version": "0.2.0"
+    }
+  ]
+}
