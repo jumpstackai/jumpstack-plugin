@@ -9,7 +9,7 @@
       "name": "jumpstack",
       "source": "./plugin",
       "description": "Jumpstack GO: your ticket queue, the build brief, pushes through Jumpstack, proof steps.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     }
   ]
 }
