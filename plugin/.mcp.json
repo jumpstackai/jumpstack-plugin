@@ -3,7 +3,7 @@
     "jumpstack": {
       "type": "http",
       "url": "${JUMPSTACK_MCP_URL:-https://api.app.jumpstack.ai/mcp}",
-      "headers": { "X-Jumpstack-Plugin": "0.3.0" }
+      "headers": { "X-Jumpstack-Plugin": "0.3.1" }
     }
   }
 }

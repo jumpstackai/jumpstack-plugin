@@ -1,6 +1,6 @@
 {
   "name": "jumpstack",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Take your Jumpstack tickets in Claude Code: the queue in order, the build brief, pushes through Jumpstack, proof steps Jumpstack runs on the preview.",
   "author": { "name": "Jumpstack", "url": "https://jumpstack.ai" },
   "homepage": "https://jumpstack.ai",

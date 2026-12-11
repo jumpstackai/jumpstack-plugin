@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1
+
+- Fixed: `git-credential-jumpstack keep-github` refused every real GitHub installation token. Since 27 Apr 2026 they
+  are `ghs_<app id>_<a signed JWT>` (about 390 characters, with dots and dashes); 0.3.0 accepted only the old shape
+  (letters, digits and `_`, at most 255 after `ghs_`), so pushes with `get_push_token` stopped at "that is not a GitHub
+  installation token". The helper now takes letters, digits, `_`, `.` and `-`, 20 to 2048 after `ghs_`; the
+  `jumpstack-apps` repository binding and the expiry checks are unchanged. The same fix in the helper's own refresh
+  (`JUMPSTACK_GRANT`), which cut the new tokens at their first dot.
+
 ## 0.3.0
 
 - New: pushes use `get_push_token`: a one-hour GitHub token for ONE repository (`jumpstack-apps/<app>`), kept by the
