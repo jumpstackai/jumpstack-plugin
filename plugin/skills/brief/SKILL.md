@@ -6,9 +6,11 @@ description: How apps built with Jumpstack are made — read before building any
 # Building a Jumpstack app
 
 - The build brief is the source of truth: read `SPEC.md` in the repository and the workspace's brief through the
-  Jumpstack connection (`get_plan` / the `build-brief` resource) before changing anything.
+  Jumpstack connection (the `build-brief` resource, `jumpstack://<workspace>/build-brief`; `get_scope` and
+  `get_workflow` for more) before changing anything.
 - The app follows the company's checks: secrets, dependencies, code, accessibility, licences, personal data and the
-  company's own checks (`get_checks` names them, with the sentence each came from). Write code that passes them:
+  company's own checks (`claim_ticket` returns the company's confirmed `rules`, each a name and the sentence it came
+  from; `get_ticket` shows each check's findings). Write code that passes them:
   no keys in code, labelled form fields, no personal data in logs, analytics, URLs or browser storage.
 - Personal data stays where the brief says. Previews run on made-up records only.
 - Keep each ticket small and on its own branch. Jumpstack opens the pull request; the builder reviews the proof and

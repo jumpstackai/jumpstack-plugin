@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.2
+
+- Changed: "Jumpstack GO" tells Claude to take the repository from the ticket (`claim_ticket`, `get_ticket`,
+  `list_tickets` now return `repository`: `full_name`, `clone_url`, `default_branch`), never to guess it, and to name
+  the workspace it works in. It also says the walk is signed in as `builder` when the steps have no `as`, and what to do
+  when Jumpstack answers "needs authentication".
+- Fixed: the build-brief skill named tools that do not exist (`get_plan`, `get_checks`). It now points at the
+  `build-brief` resource, `get_scope`, `get_workflow` and the company's `rules` returned by `claim_ticket`.
+- Versions in `plugin.json` and `marketplace.json` are 0.3.2.
+
 ## 0.3.1
 
 - Fixed: `git-credential-jumpstack keep-github` refused every real GitHub installation token. Since 27 Apr 2026 they

@@ -29,7 +29,7 @@ plugin for everyone, so builders do nothing:
 |---|---|
 | `.claude-plugin/marketplace.json` | the marketplace (one plugin) |
 | `plugin/.claude-plugin/plugin.json` | the plugin (semver; bump it, or `claude plugin update` says "already latest") |
-| `plugin/.mcp.json` | Jumpstack's MCP server (OAuth; the `X-Jumpstack-Plugin` header lets Jumpstack say "out of date"). The address is `JUMPSTACK_MCP_URL` when set (a test or local stack), else `https://api.app.jumpstack.ai/mcp` |
+| `plugin/.mcp.json` | Jumpstack's MCP server (OAuth). Its `X-Jumpstack-Plugin` header is the **connection version**, frozen at `"0.3.1"` — not the release (see Releases). The address is `JUMPSTACK_MCP_URL` when set (a test or local stack), else `https://api.app.jumpstack.ai/mcp` |
 | `plugin/skills/go/` | "Jumpstack GO" (`/jumpstack:go`): list → claim → build the static site in `site/` → `get_push_token` (or `get_push_access`) → push → proof steps → mark done |
 | `plugin/skills/brief/` | how Jumpstack apps are built |
 | `plugin/bin/git-credential-jumpstack` | git's credential helper: keeps the one-hour, one-repository GitHub token `get_push_token` hands out (`keep-github`), or the per-ticket push link (`jspc_…`) `get_push_access` hands out (`keep`), each for that one address only; refuses anything else — never a personal GitHub key |
@@ -70,9 +70,20 @@ address and, once the app goes live, at its own address. The "Jumpstack GO" skil
 
 The plugin's `bin/` is on the Bash tool's PATH while the plugin is enabled, so the skill calls the helper by name.
 
+## When something fails
+
+- After a plugin update, or when Jumpstack's tools answer "needs authentication": `/mcp` → jumpstack → Authenticate.
+  One Claude per folder.
+
 ## Try it locally
 
 `claude plugin validate .` and `claude plugin validate plugin` pass.
 
-Releases: tag `jumpstack--v<version>` (`claude plugin tag --push`) and bump `X-Jumpstack-Plugin` in `.mcp.json` with
-`plugin.json` and `marketplace.json` (now 0.3.0).
+Releases: tag `jumpstack--v<version>` (`claude plugin tag --push`). The release's version lives in `plugin.json`,
+`marketplace.json` and `CHANGELOG.md` — bump those. **Never change the `X-Jumpstack-Plugin` header in `.mcp.json`: it
+is frozen at `"0.3.1"` from 12 Dec 2026, for the whole line.** Claude Code keeps a server's sign-in under a key made
+from the server's configuration, headers included, so a new header value most likely leaves every builder's saved
+sign-in behind after an update ("needs authentication" until they Authenticate again). The header is therefore the
+connection version, not the release: what Jumpstack shows as the "plugin version" (the MCP audit, a linked Claude) is
+`0.3.1` whatever is installed. Follow-up: a real version carrier (a `plugin_version` the skill passes on its first
+call).
